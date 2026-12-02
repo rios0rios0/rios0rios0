@@ -22,6 +22,12 @@ Exceptions are acceptable depending on the circumstances (critical bug fixes tha
 
 ## [Unreleased]
 
+## [0.4.8] - 2026-12-02
+
+### Removed
+
+- removed the prohibited `unit` build tag from the 3 test files and from `make test`, so a plain `go test ./...`, IDE runs and linters now see all 39 tests (183 with subtests), which an untagged run used to skip
+
 ## [0.4.7] - 2026-11-16
 
 ### Changed
