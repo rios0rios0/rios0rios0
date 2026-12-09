@@ -22,6 +22,16 @@ Exceptions are acceptable depending on the circumstances (critical bug fixes tha
 
 ## [Unreleased]
 
+## [0.4.9] - 2026-12-09
+
+### Changed
+
+- updated the shared ignore rules of `rios0rios0/pipelines` in `.gitignore`
+
+### Removed
+
+- removed the renderer color and card-chrome constants from `AGENTS.md`, since `main.go` already defines them
+
 ## [0.4.8] - 2026-12-02
 
 ### Removed
