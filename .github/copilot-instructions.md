@@ -54,7 +54,7 @@ Single-package monolith (`package main` in `main.go`). Key components:
 - **Platform fetchers** (`FetchGitHubStats`, `FetchGitLabStats`, `FetchAzureDevOpsStats`): HTTP clients returning `*PlatformStats`. Run in parallel via goroutines. All fail gracefully (skip platform on error).
 - **SVG renderers**: Pure functions returning SVG strings. `renderCombinedStatsSVG`, `renderTokensHeatmap`, `renderLanguagesBarChart`, `renderContributionHeatmap`. Both heatmaps share the `heatmapGrid` helper (calendar-grid geometry, day/month labels, cells and card chrome).
 - **README updater** (`updateReadmeYearSections`): After generating per-year SVGs, auto-inserts new year `<details>` blocks into `README.md` in descending order.
-- **Run modes**: `daily` (today only, reuses languages), `bootstrap` (full current year), `recalculate` (full target year, replaces all snapshots for that year).
+- **Run modes**: `daily` (yesterday 00:00 UTC to now, reuses the latest snapshot's languages), `bootstrap` (full current year, replaces that year's snapshots), `recalculate` (full target year, replaces all snapshots for that year).
 
 ## Testing
 
@@ -72,7 +72,7 @@ Per-year SVGs plus `_final.svg` aliases pointing to the current year:
 |-----------------------------|------------------------------------------------|
 | `combined_stats_{year}.svg` | Stats card with stacked bars per metric        |
 | `top_languages_{year}.svg`  | Language bar chart stacked by platform         |
-| `contributions_{year}.svg`  | Contribution heatmap (Jan 1 - Dec 31 or today) |
+| `contributions_{year}.svg`  | Contribution heatmap (Jan 1 - Dec 31)          |
 | `claude_tokens_final.svg`   | Token usage calendar heatmap (not year-scoped) |
 | `stats_history.json`        | Accumulated daily snapshots                    |
 

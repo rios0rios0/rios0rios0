@@ -72,9 +72,9 @@ guide disagree, the guide wins and this file should be corrected in the same pul
 These are the checks that catch real defects in this repository. Work through
 them before the generic ones.
 
-- **The snapshot history is append-only and irreplaceable.** `accumulateByYear()` rebuilds per-year views by scanning every snapshot, and the APIs cannot re-serve yesterday's numbers. A change that can drop, overwrite, or duplicate a snapshot is a Critical finding — and `recalculate` mode deliberately replaces a whole year, so its guard rails matter most.
+- **The snapshot history is append-only and irreplaceable.** `accumulateByYear()` rebuilds per-year views by scanning every snapshot, and the APIs cannot re-serve yesterday's numbers. A change that can drop, overwrite, or duplicate a snapshot is a Critical finding — and both `bootstrap` and `recalculate` modes deliberately replace a whole year's snapshots (`removeSnapshotsForYear`), so their guard rails matter most.
 - **Every platform fetcher fails gracefully.** `FetchGitHubStats`, `FetchGitLabStats`, and `FetchAzureDevOpsStats` run in parallel and a failing platform is skipped, not fatal. A change that lets one outage abort the run breaks the daily job.
-- **The three run modes have different contracts** — `daily` (today only, reuses languages), `bootstrap` (full current year), `recalculate` (full target year, replaces snapshots). A change must state which modes it affects.
+- **The three run modes have different contracts** — `daily` (yesterday 00:00 UTC to now, skips the language fetch and reuses the latest snapshot's languages), `bootstrap` (full current year, replaces that year's snapshots), `recalculate` (full target year, replaces that year's snapshots). A change must state which modes it affects.
 - **SVG renderers are pure functions** returning strings. Any value interpolated into SVG — a repository name, a language, a token count — must be XML-escaped; an unescaped `&` or `<` produces a widget that silently fails to render.
 - **`updateReadmeYearSections` rewrites `README.md` in place**, inserting new year `<details>` blocks in descending order. Check that a re-run is idempotent and cannot duplicate a section.
 - **Credentials come from environment variables only.** A token must never reach a log line, an SVG, or the committed history.

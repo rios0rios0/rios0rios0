@@ -63,7 +63,7 @@ Single-package monolith (`package main` in `main.go`). Key components:
   - `renderLanguagesBarChart(map[string]map[PlatformName]int64)` -- stacked bar chart
   - `renderContributionHeatmap(contribs, startDate, endDate)` -- heatmap with full year range
   - `heatmapGrid` (`newHeatmapGrid`, `renderLabels`, `renderCells`, `renderSVG`) -- calendar-grid geometry, day/month labels, cells and card chrome shared by both heatmaps; `intensityColor` picks one of a scale's four shades for a count
-- **Run modes**: `daily` (today only, reuses languages), `bootstrap` (full current year), `recalculate` (full target year, replaces all snapshots for that year via `removeSnapshotsForYear`, regenerates SVGs for all years)
+- **Run modes**: `daily` (yesterday 00:00 UTC to now; skips the language fetch and reuses the latest snapshot's languages), `bootstrap` (full current year; replaces that year's snapshots via `removeSnapshotsForYear`), `recalculate` (full target year, replaces all snapshots for that year via `removeSnapshotsForYear`, regenerates SVGs for all years)
 - **README updater** (`updateReadmeYearSections`): After generating per-year SVGs, auto-inserts new year `<details>` blocks into `README.md` in descending order. Skips the current year (handled by `_final.svg`).
 - **`main()` flow**: Load history -> fetch platforms (parallel) -> save snapshot -> accumulate by year -> generate per-year SVGs (full year range) -> copy current year to `_final.svg` -> update README year sections -> generate tokens graph
 
@@ -85,7 +85,7 @@ Per-year SVGs (e.g., `combined_stats_2026.svg`) plus `_final.svg` aliases pointi
 |-----------------------------|------------------------------------------------|
 | `combined_stats_{year}.svg` | Stats card with stacked bars per metric        |
 | `top_languages_{year}.svg`  | Language bar chart stacked by platform         |
-| `contributions_{year}.svg`  | Contribution heatmap (Jan 1 - Dec 31 or today) |
+| `contributions_{year}.svg`  | Contribution heatmap (Jan 1 - Dec 31)          |
 | `claude_tokens_final.svg`   | Token usage calendar heatmap (not year-scoped) |
 | `stats_history.json`        | Accumulated daily snapshots                    |
 
